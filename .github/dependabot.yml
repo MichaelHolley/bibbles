@@ -4,8 +4,7 @@ updates:
   - package-ecosystem: 'npm'
     directory: '/'
     schedule:
-      interval: 'weekly'
-      day: 'friday'
+      interval: 'monthly'
     versioning-strategy: increase
     cooldown:
       default-days: 3
@@ -27,8 +26,7 @@ updates:
   - package-ecosystem: 'github-actions'
     directory: '/'
     schedule:
-      interval: 'weekly'
-      day: 'friday'
+      interval: 'monthly'
     cooldown:
       default-days: 3
     labels:
