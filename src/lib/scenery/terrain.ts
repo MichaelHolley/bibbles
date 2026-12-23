@@ -31,19 +31,12 @@ export function groundHeight(x: number, z: number) {
 	const descent = smoothstep(-z, 1, 54);
 	const walls = 27 * smoothstep(Math.abs(x + 10), 44, 140) * smoothstep(-z, 20, 80);
 	const farSide = 15 * smoothstep(-z, 122, 215);
-	const hilltop = -0.012 * x * x * (1 - descent) * 0.5;
+	const hilltop = Math.max(-0.006 * x * x, -8) * (1 - descent);
 
 	const shoreDistance = Math.hypot((x - lake.x) / lake.radiusX, (z - lake.z) / lake.radiusZ);
 	const basin = 5 * (1 - smoothstep(shoreDistance + rolling(x, z) * 0.16, 0.7, 1.15));
 
-	return (
-		Math.max(hilltop, -8) -
-		16 * descent +
-		walls +
-		farSide -
-		basin +
-		rolling(x, z) * (0.25 + descent * 1.6)
-	);
+	return hilltop - 16 * descent + walls + farSide - basin + rolling(x, z) * (0.25 + descent * 1.6);
 }
 
 export function groundColor(x: number, z: number, target = new Color()) {
