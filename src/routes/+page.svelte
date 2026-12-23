@@ -4,7 +4,9 @@
 	import Icon from '#lib/components/Icon.svelte';
 	import TimerControls from '#lib/components/TimerControls.svelte';
 	import TimerFace from '#lib/components/TimerFace.svelte';
+	import ValleyScene from '#lib/components/ValleyScene.svelte';
 	import { pip } from '#lib/pip.svelte.js';
+	import { scenery } from '#lib/scenery/scenery.svelte.js';
 	import { theme } from '#lib/theme.svelte.js';
 	import { phaseLabels, phases, presets, type PresetId } from '#lib/timer/presets.js';
 	import { timer } from '#lib/timer/timer.svelte.js';
@@ -31,27 +33,51 @@
 
 <svelte:window onkeydown={onKeydown} />
 
-<div class="mx-auto flex min-h-dvh max-w-6xl flex-col px-5 sm:px-8">
+{#if scenery.visible}
+	<ValleyScene />
+{/if}
+
+<div
+	class={[
+		'relative mx-auto flex min-h-dvh max-w-6xl flex-col px-5 sm:px-8',
+		scenery.visible && 'over-scenery'
+	]}
+>
 	<header class="flex h-20 items-center justify-between">
 		<div class="flex items-center gap-2.5">
 			<img src={favicon} alt="" class="size-8" />
 			<span class="font-display text-xl font-medium tracking-[-0.02em]">Bibbles</span>
 		</div>
-		<button
-			class="btn btn-quiet size-11 px-0"
-			onclick={() => theme.toggle()}
-			aria-label={theme.current === 'oat' ? 'Switch to evening theme' : 'Switch to daytime theme'}
-		>
-			<Icon name={theme.current === 'oat' ? 'moon' : 'sun'} />
-		</button>
+		<div class="flex gap-2">
+			<button class="btn btn-quiet" onclick={() => scenery.toggle()}>
+				<Icon name="tree" />
+				{scenery.visible ? 'Hide scenery' : 'Show scenery'}
+			</button>
+			<button
+				class="btn btn-quiet size-11 px-0"
+				onclick={() => theme.toggle()}
+				aria-label={theme.current === 'oat' ? 'Switch to evening theme' : 'Switch to daytime theme'}
+			>
+				<Icon name={theme.current === 'oat' ? 'moon' : 'sun'} />
+			</button>
+		</div>
 	</header>
 
 	<main
-		class="grid flex-1 items-start gap-6 pt-4 pb-12 lg:grid-cols-[1.15fr_1fr] lg:gap-8 lg:pt-10"
+		class={[
+			'grid flex-1 items-start gap-6 pb-12 lg:gap-8',
+			scenery.visible ? 'pt-[24dvh] lg:pt-4' : 'pt-4 lg:grid-cols-[1.15fr_1fr] lg:pt-10'
+		]}
 	>
 		<h1 class="sr-only">Bibbles pomodoro timer</h1>
 
-		<section aria-label="Timer" class="enter rounded-[32px] bg-card p-5 shadow-cozy sm:p-8">
+		<section
+			aria-label="Timer"
+			class={[
+				'enter rounded-[32px] bg-card p-5 shadow-cozy sm:p-8',
+				scenery.visible && 'mx-auto w-full max-w-md lg:mx-0 lg:mb-[8dvh]'
+			]}
+		>
 			<div
 				class="relative grid grid-cols-2 rounded-full bg-surface p-1"
 				role="group"
@@ -111,7 +137,7 @@
 			{/if}
 		</section>
 
-		<div class="grid gap-6 lg:gap-8">
+		<div class={['grid gap-6 lg:gap-8', scenery.visible && 'items-start lg:grid-cols-2']}>
 			<section
 				aria-labelledby="rhythm-heading"
 				class="rounded-[28px] bg-card p-6 shadow-cozy sm:p-8"
@@ -151,6 +177,8 @@
 	</main>
 
 	<footer class="pb-8 text-center text-sm text-muted">
-		Press <kbd class="rounded-md bg-surface px-1.5 py-0.5 font-sans">Space</kbd> to start or pause.
+		<p class={[scenery.visible && 'mx-auto w-fit rounded-full bg-card px-4 py-2']}>
+			Press <kbd class="rounded-md bg-surface px-1.5 py-0.5 font-sans">Space</kbd> to start or pause.
+		</p>
 	</footer>
 </div>

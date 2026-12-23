@@ -28,6 +28,15 @@ call, to keep a real, clickable timer on top of whatever you're working in.
 - **Easy on the eyes.** Warm oat colours by day and a dark ember theme by night. It follows
   your system's light or dark mode until you pick one.
 
+## The view
+
+Behind the timer, an autumn tree on a hill slowly drops its leaves above a lake. Drag the
+background to look around a little, and let go to drift back. The view follows the day and
+evening themes and holds still if your system asks for reduced motion.
+
+**Hide scenery** turns it off. Your choice is saved, and the 3D code isn't downloaded while
+it's off. The floating window never shows it.
+
 ## Rhythms
 
 Pick one of three focus and break pairs, in minutes:
@@ -74,6 +83,6 @@ pnpm run lint
 ## Built with
 
 [SvelteKit](https://svelte.dev/docs/kit) and Svelte 5 runes,
-[Tailwind CSS](https://tailwindcss.com) v4, [Zod](https://zod.dev) and TypeScript.
+[Tailwind CSS](https://tailwindcss.com) v4, [three.js](https://threejs.org), [Zod](https://zod.dev) and TypeScript.
 Set in [Bricolage Grotesque](https://fonts.google.com/specimen/Bricolage+Grotesque) and
 [Figtree](https://fonts.google.com/specimen/Figtree).
