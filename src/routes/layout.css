@@ -139,6 +139,15 @@
 		box-shadow: 0 0 0 3px color-mix(in oklab, var(--color-accent) 22%, transparent);
 	}
 
+	/* Lets drags in the gaps between cards reach the scenery behind the page. */
+	.over-scenery {
+		pointer-events: none;
+
+		& :is(section, button, footer p) {
+			pointer-events: auto;
+		}
+	}
+
 	.enter {
 		animation: enter 700ms var(--ease-enter) both;
 	}

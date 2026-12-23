@@ -20,6 +20,7 @@
 		"@sveltejs/vite-plugin-svelte": "^7.3.2",
 		"@tailwindcss/vite": "^4.3.5",
 		"@types/node": "^24",
+		"@types/three": "^0.187.0",
 		"eslint": "^10.16.0",
 		"eslint-config-prettier": "^10.1.9",
 		"eslint-plugin-svelte": "^3.24.1",
@@ -39,6 +40,7 @@
 		"#lib/*": "./src/lib/*"
 	},
 	"dependencies": {
+		"three": "^0.187.0",
 		"zod": "^4.6.7"
 	}
 }
